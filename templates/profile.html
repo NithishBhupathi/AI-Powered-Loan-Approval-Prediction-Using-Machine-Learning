@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block content %}
+<nav>
+
+    <div class="logo">
+    <span>LoanAI</span>
+    <img src="static/images/logo.jpeg" height='45' width='45' alt="Logo">
+    </div>
+
+    <ul>
+
+         <li><a href="/dashboard">Dashboard</a></li>
+        <li><a href="/applyloan">Apply Loan</a></li>
+        <li><a href="/history">History</a></li>
+        <li><a href="/profile">Profile</a></li>
+        <li><a href="/signout">Signout</a></li>      
+
+    </ul>
+
+</nav>
+
+<div class="profile-container">
+
+    <div class="profile-card">
+
+        {% if user.profile_image %}
+            <img src="{{ url_for('static', filename='uploads/' + user.profile_image) }}" class="profile-image">
+        {% else %}
+            <img src="{{ url_for('static', filename='images/default-user.png') }}" class="profile-image">
+        {% endif %}
+
+        <h2>{{ user.username }}</h2>
+
+        <table>
+
+            <tr>
+                <td><strong>Email</strong></td>
+                <td>{{ user.email }}</td>
+            </tr>
+
+            <tr>
+                <td><strong>Phone</strong></td>
+                <td>{{ user.phone }}</td>
+            </tr>
+
+            <tr>
+                <td><strong>Age</strong></td>
+                <td>{{ user.age if user.age else "Not Updated" }}</td>
+            </tr>
+
+            <tr>
+                <td><strong>Gender</strong></td>
+                <td>{{ user.gender if user.gender else "Not Updated" }}</td>
+            </tr>
+
+            <tr>
+                <td><strong>Occupation</strong></td>
+                <td>{{ user.occupation if user.occupation else "Not Updated" }}</td>
+            </tr>
+
+            <tr>
+                <td><strong>Location</strong></td>
+                <td>{{ user.location if user.location else "Not Updated" }}</td>
+            </tr>
+
+        </table>
+
+        <br>
+
+        <hr>
+
+        <h2>📊 Loan Statistics</h2>
+
+        <table>
+
+        <tr>
+        <td><strong>Total Applications</strong></td>
+        <td>{{ total_applications }}</td>
+        </tr>
+
+        <tr>
+        <td><strong>Approved Loans</strong></td>
+        <td>{{ approved }}</td>
+        </tr>
+
+        <tr>
+        <td><strong>Rejected Loans</strong></td>
+        <td>{{ rejected }}</td>
+        </tr>
+
+        <tr>
+        <td><strong>Approval Rate</strong></td>
+        <td>{{ approval_rate }}%</td>
+        </tr>
+
+        <tr>
+        <td><strong>Last Application</strong></td>
+
+        <td>
+
+            {% if last_application %}
+
+                {{ last_application.created_at.strftime("%d-%b-%Y") }}
+
+            {% else %}
+
+                No Applications
+
+            {% endif %}
+
+        </td>
+
+        </tr>
+
+       </table>
+
+       <br>
+
+        <a href="/edit-profile">
+
+            <button>
+
+                Edit Profile
+
+            </button>
+
+        </a>
+        
+        <a href="/dashboard">
+
+            <button>
+
+                Back to Dashboard
+
+            </button>
+
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

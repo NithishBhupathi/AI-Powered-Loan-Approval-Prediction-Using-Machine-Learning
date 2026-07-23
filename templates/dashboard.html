@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<nav>
+
+    <div class="logo">
+     
+    <span>LoanAI</span>
+    <img src="static/images/logo.jpeg" height='45' width='45' alt="Logo">
+    </div>
+
+    <ul>
+        <li><a href="/dashboard">Dashboard</a></li>
+        <li><a href="/applyloan">Apply Loan</a></li>
+        <li><a href="/history">History</a></li>
+        <li><a href="/profile">Profile</a></li>
+        <li><a href="/signout">Signout</a></li>
+    </ul>
+
+</nav>
+
+<div class="dashboard-container">
+
+    <h1>
+
+        Welcome, {{ username }} 👋
+
+    </h1>
+
+    <p>
+
+        Loan Approval Prediction System
+
+    </p>
+
+    <div class="dashboard-cards">
+
+        <div class="dashboard-card">
+
+            <h2>📝</h2>
+
+            <h3>Apply Loan</h3>
+
+            <a href="/applyloan">
+
+                <button>
+
+                    Open
+
+                </button>
+
+            </a>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h2>📜</h2>
+
+            <h3>History</h3>
+
+            <a href="/history">
+
+                <button>
+
+                    View
+
+                </button>
+
+            </a>
+
+        </div>
+        
+        
+    </div>
+
+</div>
+
+{% endblock %}

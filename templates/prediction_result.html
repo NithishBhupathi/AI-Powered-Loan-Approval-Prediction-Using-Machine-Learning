@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="result-container">
+
+    <h1>Loan Prediction Result</h1>
+
+    {% if prediction == "Approved" %}
+
+        <h2 class="approved">
+            ✅ APPROVED
+        </h2>
+
+    {% else %}
+
+        <h2 class="rejected">
+            ❌ REJECTED
+        </h2>
+
+    {% endif %}
+
+    <h3>Approval Chance</h3>
+
+    <h1>{{ approved_probability }}%</h1>
+
+    <br>
+
+    <h3>Rejection Chance</h3>
+
+    <h1>{{ rejected_probability }}%</h1>
+
+    <br>
+
+    <a href="/dashboard">
+
+        <button>
+
+            Back to Dashboard
+
+        </button>
+
+    </a>
+
+</div>
+
+{% endblock %}

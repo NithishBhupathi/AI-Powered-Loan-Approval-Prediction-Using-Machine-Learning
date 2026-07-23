@@ -1,0 +1,28 @@
+# Virtual Environment
+venv/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+
+# SQLite Database
+loan.db
+instance/
+
+# Environment Variables
+.env
+
+# Uploaded Images
+static/uploads/*
+
+# VS Code
+.vscode/
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Python Packaging
+*.egg-info/
+build/
+dist/

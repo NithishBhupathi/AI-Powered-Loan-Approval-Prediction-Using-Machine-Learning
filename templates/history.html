@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<nav>
+
+    <div class="logo">
+    <span>LoanAI</span>
+    <img src="static/images/logo.jpeg" height='45' width='45' alt="Logo">
+    </div>
+
+    <ul>
+
+         <li><a href="/dashboard">Dashboard</a></li>
+        <li><a href="/applyloan">Apply Loan</a></li>
+        <li><a href="/history">History</a></li>
+        <li><a href="/profile">Profile</a></li>
+        <li><a href="/signout">Signout</a></li> 
+        
+    </ul>
+
+</nav>
+
+<div class="history-container">
+
+    <h1>Loan Application History</h1>
+
+    <table>
+
+        <tr>
+
+            <th>ID</th>
+
+            <th>Loan Amount</th>
+
+            <th>Prediction</th>
+
+            <th>Approval %</th>
+
+            <th>Date</th>
+
+        </tr>
+
+        {% for app in applications %}
+
+        <tr>
+
+            <td>{{ app.application_id }}</td>
+
+            <td>₹ {{ "{:,}".format(app.loan_amount) }}</td>
+
+            <td>{{ app.prediction_result }}</td>
+
+            <td>{{ app.prediction_probability }}%</td>
+
+            <td>{{ app.created_at }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="/dashboard">
+
+        <button>
+
+            Back to Dashboard
+
+        </button>
+
+    </a>
+
+</div>
+
+{% endblock %}
